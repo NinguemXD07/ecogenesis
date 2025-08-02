@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERDECIDADE - Sua pegada verde em tempo real</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app" class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-info">
+                    <div class="app-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-leaf"></i>
+                            <i class="fas fa-building"></i>
+                        </div>
+                    </div>
+                    <div class="app-title">
+                        <h1>VERDECIDADE</h1>
+                        <p>Sua pegada verde em tempo real</p>
+                    </div>
+                </div>
+                <button class="notification-btn" onclick="openModal('notifications')">
+                    <i class="fas fa-bell"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <div id="home-page" class="page active">
+                <!-- Impact Cards -->
+                <div class="impact-cards">
+                    <div class="impact-card green">
+                        <div class="card-icon">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <div class="card-info">
+                            <p class="card-label">Resíduos compostados</p>
+                            <p class="card-value">2.310 kg</p>
+                        </div>
+                    </div>
+                    <div class="impact-card yellow">
+                        <div class="card-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="card-info">
+                            <p class="card-label">Energia limpa gerada</p>
+                            <p class="card-value">685 kWh</p>
+                        </div>
+                    </div>
+                    <div class="impact-card blue">
+                        <div class="card-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="card-info">
+                            <p class="card-label">Água economizada</p>
+                            <p class="card-value">13.200 L</p>
+                        </div>
+                    </div>
+                    <div class="impact-card purple">
+                        <div class="card-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="card-info">
+                            <p class="card-label">Créditos verdes</p>
+                            <p class="card-value">1.420 pontos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn green" onclick="openModal('scanner')">
+                        <i class="fas fa-box"></i>
+                        <div class="btn-text">
+                            <span class="btn-title">Registrar Descarte</span>
+                            <span class="btn-subtitle">Escaneie sua sacola RFID</span>
+                        </div>
+                    </button>
+                    <button class="action-btn yellow" onclick="openModal('marketplace')">
+                        <i class="fas fa-trophy"></i>
+                        <div class="btn-text">
+                            <span class="btn-title">Trocar Créditos</span>
+                            <span class="btn-subtitle">Marketplace de recompensas</span>
+                        </div>
+                    </button>
+                    <button class="action-btn blue" onclick="openModal('community')">
+                        <i class="fas fa-users"></i>
+                        <div class="btn-text">
+                            <span class="btn-title">Minha Comunidade</span>
+                            <span class="btn-subtitle">Rankings e mutirões</span>
+                        </div>
+                    </button>
+                    <button class="action-btn purple" onclick="openModal('tips')">
+                        <i class="fas fa-lightbulb"></i>
+                        <div class="btn-text">
+                            <span class="btn-title">Dicas Sustentáveis</span>
+                            <span class="btn-subtitle">Vídeos e tutoriais</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Alert Card -->
+                <div class="alert-card" onclick="openModal('notifications')">
+                    <div class="alert-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="alert-content">
+                        <h3>Alerta Climático</h3>
+                        <p>Chuva forte prevista para hoje</p>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <!-- Motivational Card -->
+                <div class="motivational-card">
+                    <div class="motivational-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="motivational-content">
+                        <h3>Parabéns! 🎉</h3>
+                        <p>Você salvou o equivalente a 20 árvores esta semana!</p>
+                    </div>
+                    <div class="points-badge">+50 pts</div>
+                </div>
+            </div>
+
+            <!-- Map Page -->
+            <div id="map-page" class="page">
+                <div class="page-header blue-header">
+                    <div class="page-title">
+                        <h2>Mapa Verde</h2>
+                        <p>Locais sustentáveis próximos</p>
+                    </div>
+                    <button class="header-btn">
+                        <i class="fas fa-location-arrow"></i>
+                    </button>
+                </div>
+
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Mapa Interativo</p>
+                        <span>Sua localização atual</span>
+                        <div class="map-pins">
+                            <div class="map-pin green"></div>
+                            <div class="map-pin blue"></div>
+                            <div class="map-pin yellow"></div>
+                            <div class="map-pin cyan"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="fas fa-filter"></i> Todos
+                    </button>
+                    <button class="filter-btn" data-filter="park">
+                        <i class="fas fa-tree"></i> Parques
+                    </button>
+                    <button class="filter-btn" data-filter="recycle">
+                        <i class="fas fa-recycle"></i> Reciclagem
+                    </button>
+                    <button class="filter-btn" data-filter="energy">
+                        <i class="fas fa-bolt"></i> Energia
+                    </button>
+                </div>
+
+                <div class="locations-list">
+                    <div class="location-item" data-category="park">
+                        <div class="location-icon green">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="location-info">
+                            <h3>Parque Ecológico Central</h3>
+                            <p>Área verde com trilhas e compostagem</p>
+                            <div class="location-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> 0.5 km</span>
+                                <button class="navigate-btn">Navegar</button>
+                            </div>
+                        </div>
+                        <div class="location-points">+50 pts</div>
+                    </div>
+
+                    <div class="location-item" data-category="recycle">
+                        <div class="location-icon blue">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <div class="location-info">
+                            <h3>Estação de Reciclagem Norte</h3>
+                            <p>Coleta seletiva e troca de materiais</p>
+                            <div class="location-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> 1.2 km</span>
+                                <button class="navigate-btn">Navegar</button>
+                            </div>
+                        </div>
+                        <div class="location-points">+30 pts</div>
+                    </div>
+
+                    <div class="location-item" data-category="energy">
+                        <div class="location-icon yellow">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="location-info">
+                            <h3>Microgrid Solar Comunitária</h3>
+                            <p>Energia limpa para o bairro</p>
+                            <div class="location-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> 0.8 km</span>
+                                <button class="navigate-btn">Navegar</button>
+                            </div>
+                        </div>
+                        <div class="location-points">+40 pts</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profile-page" class="page">
+                <div class="page-header purple-header">
+                    <div class="profile-info">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h2>Maria Silva</h2>
+                            <p>Eco Warrior • Nível 12</p>
+                            <div class="profile-points">
+                                <i class="fas fa-star"></i>
+                                <span>1.420 pontos totais</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="level-progress">
+                    <div class="progress-info">
+                        <span>Nível 12</span>
+                        <span>1.420 / 1.500 XP</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 94.7%"></div>
+                    </div>
+                </div>
+
+                <div class="profile-tabs">
+                    <button class="tab-btn active" data-tab="stats">
+                        <i class="fas fa-chart-line"></i> Estatísticas
+                    </button>
+                    <button class="tab-btn" data-tab="achievements">
+                        <i class="fas fa-award"></i> Conquistas
+                    </button>
+                </div>
+
+                <div id="stats-tab" class="tab-content active">
+                    <div class="weekly-activity">
+                        <h3><i class="fas fa-calendar"></i> Atividade Semanal</h3>
+                        <div class="activity-chart">
+                            <div class="chart-bar" data-value="45"><span>Seg</span><div>45</div></div>
+                            <div class="chart-bar" data-value="32"><span>Ter</span><div>32</div></div>
+                            <div class="chart-bar" data-value="58"><span>Qua</span><div>58</div></div>
+                            <div class="chart-bar" data-value="41"><span>Qui</span><div>41</div></div>
+                            <div class="chart-bar" data-value="67"><span>Sex</span><div>67</div></div>
+                            <div class="chart-bar" data-value="23"><span>Sáb</span><div>23</div></div>
+                            <div class="chart-bar" data-value="39"><span>Dom</span><div>39</div></div>
+                        </div>
+                    </div>
+
+                    <div class="impact-summary">
+                        <div class="summary-card green">
+                            <i class="fas fa-leaf"></i>
+                            <h3>156</h3>
+                            <p>Dias ativos</p>
+                        </div>
+                        <div class="summary-card blue">
+                            <i class="fas fa-bullseye"></i>
+                            <h3>89%</h3>
+                            <p>Metas atingidas</p>
+                        </div>
+                    </div>
+
+                    <div class="monthly-goals">
+                        <h3>Metas do Mês</h3>
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <span>Resíduos compostados</span>
+                                <span>2.310 / 3.000 kg</span>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="goal-fill" style="width: 77%"></div>
+                            </div>
+                        </div>
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <span>Energia gerada</span>
+                                <span>685 / 800 kWh</span>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="goal-fill" style="width: 85.6%"></div>
+                            </div>
+                        </div>
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <span>Água economizada</span>
+                                <span>13.200 / 15.000 L</span>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="goal-fill" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="achievements-tab" class="tab-content">
+                    <div class="achievements-grid">
+                        <div class="achievement-card unlocked">
+                            <div class="achievement-icon">🌱</div>
+                            <h4>Eco Warrior</h4>
+                            <p>100 descartes registrados</p>
+                            <div class="achievement-badge">
+                                <i class="fas fa-medal"></i> Conquistado
+                            </div>
+                        </div>
+                        <div class="achievement-card unlocked">
+                            <div class="achievement-icon">💧</div>
+                            <h4>Economizador</h4>
+                            <p>1000L de água economizada</p>
+                            <div class="achievement-badge">
+                                <i class="fas fa-medal"></i> Conquistado
+                            </div>
+                        </div>
+                        <div class="achievement-card unlocked">
+                            <div class="achievement-icon">⚡</div>
+                            <h4>Energia Limpa</h4>
+                            <p>500 kWh gerados</p>
+                            <div class="achievement-badge">
+                                <i class="fas fa-medal"></i> Conquistado
+                            </div>
+                        </div>
+                        <div class="achievement-card locked">
+                            <div class="achievement-icon">👥</div>
+                            <h4>Líder Comunitário</h4>
+                            <p>10 mutirões organizados</p>
+                        </div>
+                        <div class="achievement-card locked">
+                            <div class="achievement-icon">🏆</div>
+                            <h4>Mestre Verde</h4>
+                            <p>1 ano de uso ativo</p>
+                        </div>
+                        <div class="achievement-card locked">
+                            <div class="achievement-icon">📢</div>
+                            <h4>Influenciador</h4>
+                            <p>50 amigos convidados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="page">
+                <div class="page-header gray-header">
+                    <div class="page-title">
+                        <div class="settings-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div>
+                            <h2>Configurações</h2>
+                            <p>Personalize sua experiência</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-summary">
+                        <div class="profile-pic">MS</div>
+                        <div class="profile-text">
+                            <h3>Maria Silva</h3>
+                            <p>maria.silva@email.com</p>
+                            <span>Eco Warrior • Nível 12</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <div class="settings-groups">
+                    <div class="settings-group">
+                        <h3>Preferências</h3>
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <i class="fas fa-bell"></i>
+                                    <div>
+                                        <h4>Notificações</h4>
+                                        <p>Alertas e lembretes</p>
+                                    </div>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <i class="fas fa-moon"></i>
+                                    <div>
+                                        <h4>Modo escuro</h4>
+                                        <p>Tema da interface</p>
+                                    </div>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <i class="fas fa-volume-up"></i>
+                                    <div>
+                                        <h4>Sons</h4>
+                                        <p>Efeitos sonoros</p>
+                                    </div>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Geral</h3>
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <i class="fas fa-palette"></i>
+                                    <div>
+                                        <h4>Aparência</h4>
+                                        <p>Personalizar interface</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <i class="fas fa-globe"></i>
+                                    <div>
+                                        <h4>Idioma</h4>
+                                        <p>Português (Brasil)</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <i class="fas fa-question-circle"></i>
+                                    <div>
+                                        <h4>Ajuda e Suporte</h4>
+                                        <p>FAQ e contato</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="logout-section">
+                    <button class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sair da conta
+                    </button>
+                </div>
+
+                <div class="app-info">
+                    <p>VERDECIDADE</p>
+                    <span>Versão 2.1.0</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </button>
+            <button class="nav-btn" data-page="map">
+                <i class="fas fa-map"></i>
+                <span>Mapa</span>
+            </button>
+            <button class="nav-btn" data-page="profile">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </button>
+            <button class="nav-btn" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Config</span>
+            </button>
+        </nav>
+
+        <!-- Modals -->
+        <!-- Scanner Modal -->
+        <div id="scanner-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Registrar Descarte</h2>
+                    <button class="close-btn" onclick="closeModal('scanner')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="scanner-step-1" class="scanner-step active">
+                        <div class="scanner-animation">
+                            <div class="scanner-box">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                        </div>
+                        <h3>Escaneando sacola RFID</h3>
+                        <p>Aproxime a sacola do sensor</p>
+                        <button class="qr-btn">
+                            <i class="fas fa-camera"></i> QR Code
+                        </button>
+                    </div>
+                    <div id="scanner-step-2" class="scanner-step">
+                        <div class="processing-icon">
+                            <i class="fas fa-box spinning"></i>
+                        </div>
+                        <h3>Processando dados</h3>
+                        <p>Analisando conteúdo da sacola...</p>
+                    </div>
+                    <div id="scanner-step-3" class="scanner-step">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Descarte registrado!</h3>
+                        <div class="scan-results">
+                            <div class="result-item">
+                                <span>ID da sacola:</span>
+                                <span class="result-value">RFID_001234</span>
+                            </div>
+                            <div class="result-item">
+                                <span>Peso total:</span>
+                                <span class="result-value">2.5 kg</span>
+                            </div>
+                            <div class="result-item">
+                                <span>Tipo:</span>
+                                <span class="result-badge green">Orgânicos</span>
+                            </div>
+                            <div class="result-item">
+                                <span>Pontos ganhos:</span>
+                                <span class="result-badge yellow">+25 pts</span>
+                            </div>
+                        </div>
+                        <div class="items-list">
+                            <h4>Itens identificados:</h4>
+                            <ul>
+                                <li><i class="fas fa-recycle"></i> Cascas de frutas</li>
+                                <li><i class="fas fa-recycle"></i> Restos de vegetais</li>
+                                <li><i class="fas fa-recycle"></i> Borra de café</li>
+                            </ul>
+                        </div>
+                        <button class="finish-btn" onclick="closeModal('scanner')">Finalizar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marketplace Modal -->
+        <div id="marketplace-modal" class="modal">
+            <div class="modal-content large">
+                <div class="modal-header yellow-header">
+                    <div class="header-info">
+                        <h2>Marketplace Verde</h2>
+                        <p>Troque seus créditos por recompensas</p>
+                    </div>
+                    <button class="close-btn" onclick="closeModal('marketplace')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="user-credits">
+                    <span>Seus créditos:</span>
+                    <div class="credits-badge">1.420 pontos</div>
+                </div>
+                <div class="modal-body">
+                    <div class="category-filters">
+                        <button class="category-btn active" data-category="all">
+                            <i class="fas fa-gift"></i> Todos
+                        </button>
+                        <button class="category-btn" data-category="food">
+                            <i class="fas fa-coffee"></i> Alimentação
+                        </button>
+                        <button class="category-btn" data-category="transport">
+                            <i class="fas fa-bicycle"></i> Transporte
+                        </button>
+                        <button class="category-btn" data-category="energy">
+                            <i class="fas fa-bolt"></i> Energia
+                        </button>
+                    </div>
+                    <div class="rewards-grid">
+                        <div class="reward-card" data-category="food">
+                            <div class="reward-icon amber">
+                                <i class="fas fa-coffee"></i>
+                            </div>
+                            <div class="reward-info">
+                                <div class="reward-header">
+                                    <h4>Desconto 20% Café Orgânico</h4>
+                                    <span class="popular-badge">Popular</span>
+                                </div>
+                                <p>Válido em cafeterias parceiras</p>
+                                <div class="reward-footer">
+                                    <span class="points-cost">150 pontos</span>
+                                    <button class="redeem-btn" onclick="redeemReward('Desconto 20% Café Orgânico', 150)">
+                                        <i class="fas fa-shopping-cart"></i> Resgatar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="reward-card" data-category="transport">
+                            <div class="reward-icon blue">
+                                <i class="fas fa-bicycle"></i>
+                            </div>
+                            <div class="reward-info">
+                                <h4>1 hora de Bike Compartilhada</h4>
+                                <p>Sistema de bikes da cidade</p>
+                                <div class="reward-footer">
+                                    <span class="points-cost">200 pontos</span>
+                                    <button class="redeem-btn" onclick="redeemReward('1 hora de Bike Compartilhada', 200)">
+                                        <i class="fas fa-shopping-cart"></i> Resgatar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="reward-card" data-category="energy">
+                            <div class="reward-icon yellow">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="reward-info">
+                                <div class="reward-header">
+                                    <h4>Crédito Energia Solar</h4>
+                                    <span class="popular-badge">Popular</span>
+                                </div>
+                                <p>10 kWh para sua conta</p>
+                                <div class="reward-footer">
+                                    <span class="points-cost">300 pontos</span>
+                                    <button class="redeem-btn" onclick="redeemReward('Crédito Energia Solar', 300)">
+                                        <i class="fas fa-shopping-cart"></i> Resgatar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="reward-card" data-category="food">
+                            <div class="reward-icon green">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="reward-info">
+                                <h4>Kit Sementes Orgânicas</h4>
+                                <p>Sementes para horta caseira</p>
+                                <div class="reward-footer">
+                                    <span class="points-cost">100 pontos</span>
+                                    <button class="redeem-btn" onclick="redeemReward('Kit Sementes Orgânicas', 100)">
+                                        <i class="fas fa-shopping-cart"></i> Resgatar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Modal -->
+        <div id="community-modal" class="modal">
+            <div class="modal-content large">
+                <div class="modal-header blue-header">
+                    <div class="header-info">
+                        <h2>Minha Comunidade</h2>
+                        <p>Conecte-se e faça a diferença juntos</p>
+                    </div>
+                    <button class="close-btn" onclick="closeModal('community')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="community-tabs">
+                        <button class="tab-btn active" data-tab="ranking">
+                            <i class="fas fa-trophy"></i> Ranking
+                        </button>
+                        <button class="tab-btn" data-tab="events">
+                            <i class="fas fa-calendar"></i> Eventos
+                        </button>
+                    </div>
+                    <div id="ranking-tab" class="tab-content active">
+                        <div class="ranking-header">
+                            <h3>Ranking Por Região</h3>
+                            <p>Veja a posição na comunidade local</p>
+                        </div>
+                        <div class="leaderboard">
+                            <div class="leader-item">
+                                <div class="rank-icon crown">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div class="leader-avatar">RS</div>
+                                <div class="leader-info">
+                                    <h4>Região Sul</h4>
+                                    <p>28.850 pontos</p>
+                                </div>
+                                <div class="trend up">↗</div>
+                            </div>
+                            <div class="leader-item">
+                                <div class="rank-icon silver">
+                                    <i class="fas fa-medal"></i>
+                                </div>
+                                <div class="leader-avatar">RN</div>
+                                <div class="leader-info">
+                                    <h4>Região Norte</h4>
+                                    <p>24.340 pontos</p>
+                                </div>
+                                <div class="trend same">→</div>
+                            </div>
+                            <div class="leader-item">
+                                <div class="rank-icon bronze">
+                                    <i class="fas fa-medal"></i>
+                                </div>
+                                <div class="leader-avatar">RSD</div>
+                                <div class="leader-info">
+                                    <h4>Região Sudeste</h4>
+                                    <p>18.890 pontos</p>
+                                </div>
+                                <div class="trend up">↗</div>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="events-tab" class="tab-content">
+                        <div class="events-header">
+                            <h3>Próximos Eventos</h3>
+                            <p>Participe e ganhe pontos extras</p>
+                        </div>
+                        <div class="events-list">
+                            <div class="event-item">
+                                <div class="event-icon">🧹</div>
+                                <div class="event-info">
+                                    <h4>Mutirão de Limpeza - Parque Central</h4>
+                                    <div class="event-meta">
+                                        <span><i class="fas fa-calendar"></i> 15 Mar, 14:00</span>
+                                        <span><i class="fas fa-map-marker-alt"></i> Parque Ecológico Central</span>
+                                    </div>
+                                    <div class="event-participants">
+                                        <i class="fas fa-users"></i>
+                                        <span>23/30 participantes</span>
+                                        <span class="points-reward">+100 pts</span>
+                                    </div>
+                                    <div class="participation-bar">
+                                        <div class="participation-fill" style="width: 76.7%"></div>
+                                    </div>
+                                    <button class="participate-btn">Participar</button>
+                                </div>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-icon">🎓</div>
+                                <div class="event-info">
+                                    <h4>Oficina de Compostagem</h4>
+                                    <div class="event-meta">
+                                        <span><i class="fas fa-calendar"></i> 18 Mar, 09:00</span>
+                                        <span><i class="fas fa-map-marker-alt"></i> Centro Comunitário</span>
+                                    </div>
+                                    <div class="event-participants">
+                                        <i class="fas fa-users"></i>
+                                        <span>12/15 participantes</span>
+                                        <span class="points-reward">+75 pts</span>
+                                    </div>
+                                    <div class="participation-bar">
+                                        <div class="participation-fill" style="width: 80%"></div>
+                                    </div>
+                                    <button class="participate-btn">Participar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Modal -->
+        <div id="tips-modal" class="modal">
+            <div class="modal-content large">
+                <div class="modal-header purple-header">
+                    <div class="header-info">
+                        <h2>Dicas Sustentáveis</h2>
+                        <p>Aprenda e ganhe pontos</p>
+                    </div>
+                    <button class="close-btn" onclick="closeModal('tips')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="tips-categories">
+                        <button class="category-btn active" data-category="all">
+                            <i class="fas fa-lightbulb"></i> Todos
+                        </button>
+                        <button class="category-btn" data-category="waste">
+                            <i class="fas fa-leaf"></i> Resíduos
+                        </button>
+                        <button class="category-btn" data-category="water">
+                            <i class="fas fa-tint"></i> Água
+                        </button>
+                        <button class="category-btn" data-category="energy">
+                            <i class="fas fa-bolt"></i> Energia
+                        </button>
+                    </div>
+                    <div class="tips-grid">
+                        <div class="tip-card" data-category="waste">
+                            <div class="tip-icon">🌱</div>
+                            <div class="tip-info">
+                                <div class="tip-header">
+                                    <h4>Como fazer compostagem caseira</h4>
+                                    <span class="popular-badge">Popular</span>
+                                </div>
+                                <p>Aprenda a transformar restos orgânicos em adubo</p>
+                                <div class="tip-meta">
+                                    <span class="tip-type"><i class="fas fa-play"></i> 5 min</span>
+                                    <span class="difficulty easy">Fácil</span>
+                                    <span class="tip-points">+10 pts</span>
+                                </div>
+                                <button class="watch-btn">
+                                    <i class="fas fa-play"></i> Assistir
+                                </button>
+                            </div>
+                        </div>
+                        <div class="tip-card" data-category="water">
+                            <div class="tip-icon">💧</div>
+                            <div class="tip-info">
+                                <div class="tip-header">
+                                    <h4>10 formas de economizar água</h4>
+                                    <span class="popular-badge">Popular</span>
+                                </div>
+                                <p>Dicas práticas para reduzir o consumo diário</p>
+                                <div class="tip-meta">
+                                    <span class="tip-type"><i class="fas fa-book"></i> 3 min</span>
+                                    <span class="difficulty easy">Fácil</span>
+                                    <span class="tip-points">+5 pts</span>
+                                </div>
+                                <button class="watch-btn">
+                                    <i class="fas fa-book"></i> Ler
+                                </button>
+                            </div>
+                        </div>
+                        <div class="tip-card" data-category="energy">
+                            <div class="tip-icon">☀️</div>
+                            <div class="tip-info">
+                                <h4>Energia solar residencial</h4>
+                                <p>Guia completo para instalar painéis solares</p>
+                                <div class="tip-meta">
+                                    <span class="tip-type"><i class="fas fa-play"></i> 12 min</span>
+                                    <span class="difficulty medium">Médio</span>
+                                    <span class="tip-points">+15 pts</span>
+                                </div>
+                                <button class="watch-btn">
+                                    <i class="fas fa-play"></i> Assistir
+                                </button>
+                            </div>
+                        </div>
+                        <div class="tip-card" data-category="waste">
+                            <div class="tip-icon">♻️</div>
+                            <div class="tip-info">
+                                <div class="tip-header">
+                                    <h4>Reciclagem criativa</h4>
+                                    <span class="popular-badge">Popular</span>
+                                </div>
+                                <p>Transforme lixo em objetos úteis</p>
+                                <div class="tip-meta">
+                                    <span class="tip-type"><i class="fas fa-lightbulb"></i> 8 min</span>
+                                    <span class="difficulty medium">Médio</span>
+                                    <span class="tip-points">+12 pts</span>
+                                </div>
+                                <button class="watch-btn">
+                                    <i class="fas fa-lightbulb"></i> Ver Tutorial
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Modal -->
+        <div id="notifications-modal" class="modal">
+            <div class="modal-content large">
+                <div class="modal-header indigo-header">
+                    <div class="header-info">
+                        <h2>Notificações</h2>
+                        <p>Alertas e atualizações importantes</p>
+                    </div>
+                    <button class="close-btn" onclick="closeModal('notifications')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="notifications-list">
+                        <div class="notification-item high-priority">
+                            <div class="notification-icon blue">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-header">
+                                    <h4>Alerta de Chuva Forte</h4>
+                                    <span class="priority-badge high">Alta</span>
+                                </div>
+                                <p>Chuva intensa prevista para hoje às 15h. Prepare-se para coleta de água!</p>
+                                <div class="notification-footer">
+                                    <span class="notification-time">há 2 horas</span>
+                                    <button class="mark-read-btn">Marcar como lida</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-icon green">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-header">
+                                    <h4>Nova Conquista Desbloqueada!</h4>
+                                    <span class="priority-badge medium">Média</span>
+                                </div>
+                                <p>Parabéns! Você atingiu 1.000 pontos verdes este mês.</p>
+                                <div class="notification-footer">
+                                    <span class="notification-time">há 5 horas</span>
+                                    <button class="mark-read-btn">Marcar como lida</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-icon purple">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-header">
+                                    <h4>Dica do Dia</h4>
+                                    <span class="priority-badge low">Baixa</span>
+                                </div>
+                                <p>Você sabia que reutilizar a água da máquina de lavar pode economizar até 100L por semana?</p>
+                                <div class="notification-footer">
+                                    <span class="notification-time">há 8 horas</span>
+                                    <button class="mark-read-btn">Marcar como lida</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notifications-footer">
+                        <button class="clear-all-btn">
+                            <i class="fas fa-bell"></i> Marcar todas como lidas
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
